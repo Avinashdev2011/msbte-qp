@@ -7,7 +7,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAudio } from '../components/AudioProvider';
 import TiltCard from '../components/TiltCard';
 import { getCollectionData } from '../services/musicService';
-import ScrollExperience from '../components/ScrollExperience';
 import TornadoHeroExperience from '../components/TornadoHeroExperience';
 import CoverflowCarousel from '../components/CoverflowCarousel';
 import Footer from '../components/Footer';
