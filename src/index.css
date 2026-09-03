@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space-dark: #050510;
+  --color-space-light: #1a1a2e;
+  --color-space-accent: #7b2cbf;
+  --color-space-glow: #00f0ff;
+  --font-sans: "Outfit", "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-space-dark);
+    color: white;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom scrollbar (Vertical & Horizontal) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050510;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Sleek Luxury Horizontal Scrollbar */
+.horizontal-scrollbar {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.4) rgba(255, 255, 255, 0.05);
+}
+.horizontal-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+.horizontal-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+  margin: 0 8px;
+}
+.horizontal-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #00f0ff 0%, #7b2cbf 100%);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+.horizontal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.9);
+}
+
+/* Sleek Luxury Vertical Scrollbar */
+.vertical-scrollbar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.4) rgba(255, 255, 255, 0.05);
+}
+.vertical-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.vertical-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+  margin: 4px 0;
+}
+.vertical-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f0ff 0%, #7b2cbf 100%);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+.vertical-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.9);
+}
+
+/* Scrollbar Hide Utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Disable 3D tilt and floating animations specifically */
+  .transform-style-3d, .hover\:-translate-y-1:hover {
+    transform: none !important;
+  }
+  
+  .animate-\[spin_10s_linear_infinite\] {
+    animation: none !important;
+  }
+}
