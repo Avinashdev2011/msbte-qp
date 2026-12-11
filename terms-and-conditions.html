@@ -20,7 +20,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-polyfill/7.12.1/polyfill.min.js"></script>
 
 
-  <script data-cfasync="false" src="https://accountut.com/1/61c33088ed7749c3abeba0ff1809c816"></script>
+  <script>
+    if (localStorage.getItem('ads_disabled') !== 'true') {
+      var s = document.createElement('script');
+      s.setAttribute('data-cfasync', 'false');
+      s.src = 'https://accountut.com/1/61c33088ed7749c3abeba0ff1809c816';
+      document.head.appendChild(s);
+    }
+  </script>
 </head>
 <body class="bg-[#000511] text-white">
   <nav class="bg-[#000511] text-white p-4 shadow-md w-full z-50 fixed top-0 left-0">
@@ -101,7 +108,8 @@
   </div>
 
     <!-- Ad Banners -->
-  <div class="max-w-screen-xl mx-auto px-4 my-6 flex flex-col items-center gap-6">
+  <script>if (localStorage.getItem('ads_disabled') === 'true') { document.write('<style>#ad-banners-wrapper{display:none!important;}</style>'); }</script>
+  <div id="ad-banners-wrapper" class="max-w-screen-xl mx-auto px-4 my-6 flex flex-col items-center gap-6">
     <div class="hidden md:flex justify-center">
       <script>
         atOptions = {
@@ -176,6 +184,13 @@
     window.vq = window.vq || [];
     window.vq.push(['init', {mode: 'auto'}]);
   </script>
-  <script data-cfasync="false" src="https://bellnewyork.org/14/f77c4a8f2690989a19e65e1d7bdb0fce"></script>
+  <script>
+    if (localStorage.getItem('ads_disabled') !== 'true') {
+      var sb = document.createElement('script');
+      sb.setAttribute('data-cfasync', 'false');
+      sb.src = 'https://bellnewyork.org/14/f77c4a8f2690989a19e65e1d7bdb0fce';
+      document.body.appendChild(sb);
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toggle Ads - MSBTE QP</title>
+  <link href="public/output.css" rel="stylesheet">
+</head>
+<body class="bg-[#000511] text-white min-h-screen flex items-center justify-center px-4">
+  <div class="max-w-md w-full bg-[#0a1124] border border-gray-800 rounded-xl p-8 text-center shadow-lg">
+    <h1 class="text-2xl font-bold mb-4">Ad Preferences</h1>
+    <p id="status-message" class="text-lg mb-6"></p>
+    <p class="text-sm text-gray-400 mb-6">
+      Visit this page again anytime to switch ads back on or off for this browser.
+    </p>
+    <a href="./index.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-lg transition">
+      Go to Home
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const key = 'ads_disabled';
+      const currentlyDisabled = localStorage.getItem(key) === 'true';
+      const statusEl = document.getElementById('status-message');
+
+      if (currentlyDisabled) {
+        localStorage.removeItem(key);
+        statusEl.textContent = 'Ads are now ENABLED on this browser.';
+        statusEl.className = 'text-lg mb-6 text-green-400 font-semibold';
+      } else {
+        localStorage.setItem(key, 'true');
+        statusEl.textContent = 'Ads are now DISABLED on this browser.';
+        statusEl.className = 'text-lg mb-6 text-red-400 font-semibold';
+      }
+    })();
+  </script>
+</body>
+</html>
